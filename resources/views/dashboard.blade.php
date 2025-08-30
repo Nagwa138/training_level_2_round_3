@@ -13,8 +13,14 @@
 
 
                     <h1>
-                        Products List
+                        Products List  /   <a href="{{ route('products.create') }}">Create Product</a>
                     </h1>
+
+                    @if(session()->has('success'))
+                        <div style="background-color: greenyellow; padding: 10px">
+                            {{session()->get('success')}}
+                        </div>
+                    @endif
 
                     <table border="1" style="border: 1px; border-color: black" class="table table-bordered w-100">
                         <thead>
@@ -52,12 +58,13 @@
                                 <td>
                                     {{ $product->price }}
                                 </td>
-                                <td>
-                                    @foreach($product->categories as $category)
+{{--                                --}}
+{{--                                <td>--}}
+{{--                                    @foreach($product->categories as $category)--}}
 
-                                        {{ $category }} ,
-                                    @endforeach
-                                </td>
+{{--                                        {{ $category }} ,--}}
+{{--                                    @endforeach--}}
+{{--                                </td>--}}
                                 <td>
                                     <a href="{{route('products.delete', $product->id)}}" style="background-color: red;color: white;padding: 2px">
                                         Delete

@@ -15,11 +15,27 @@ class Product extends Model
     protected $fillable = [
         'title_ar',
         'title_en',
+        'description_ar',
+        'description_en',
+        'price',
+        'discount' ,
+        'quantity',
+        'status' ,
+        'user_id',
     ];
+
 
     protected $casts = [
-        'categories' => 'array',
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_product');
+    }
 
 }

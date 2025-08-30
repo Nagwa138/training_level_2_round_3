@@ -25,7 +25,6 @@ class ProductFactory extends Factory
             "price" => rand(100, 1000),
             "discount" => rand(100, 1000),
             "quantity" => rand(100, 1000),
-            "categories" => fake()->words,
             'user_id' => User::factory()->create()->id,
         ];
     }
