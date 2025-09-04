@@ -22,6 +22,7 @@ class Product extends Model
         'quantity',
         'status' ,
         'user_id',
+        'image_url'
     ];
 
 

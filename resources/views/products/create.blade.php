@@ -14,7 +14,11 @@
                         Products Create
                     </h1>
 
-
+                    @if(session()->has('error'))
+                        <div class="alert-danger alert">
+                            {{session()->get('error')}}
+                        </div>
+                    @endif
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
@@ -26,7 +30,7 @@
                         </div>
                     @endif
 
-                    <form method="post" action="{{ route('products.store') }}">
+                    <form method="post" action="{{ route('products.store') }}" enctype="multipart/form-data">
 
                         @csrf
 
@@ -41,7 +45,11 @@
                         <div class="row">
 
                         <input class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="title_en" placeholder="Title in english">
-
+                            @error('title_en')
+                            <p style="color: red">
+                                {{ $message }}
+                            </p>
+                            @enderror
                         </div>
                         <div class="row">
 
@@ -55,7 +63,7 @@
                         </div>
                         <div class="row">
 
-                        <input class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="discount" placeholder="Discount">
+                        <input type="number" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="discount" placeholder="Discount">
 
                         </div>
                         <div class="row">
@@ -86,7 +94,32 @@
 
                         </div>
 
-                        <button style="background-color: green;color: white;border-radius: 20px; padding: 3px">
+                        <div class="row">
+                            <img/>
+                            <label>
+                                Upload Product Image
+                            </label>
+                            <input class="form-control" type="file" name="image" />
+                        </div>
+
+
+                        <div class="row">
+
+                            @foreach($categories as $category)
+
+                                <div class=" col-3">
+
+
+                                    <input  type="checkbox" class="form-checkbox" name="categories[]" value="{{$category->id}}">
+
+                                    {{$category->name}}
+                                </div>
+
+                            @endforeach
+
+                        </div>
+
+                        <button class="btn btn-success">
                             Submit
                         </button>
                     </form>

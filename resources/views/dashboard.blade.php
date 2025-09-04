@@ -38,6 +38,9 @@
                             Price
                         </th>
                         <th>
+                            Image
+                        </th>
+                        <th>
                             Catgeories
                         </th>
                         </thead>
@@ -58,17 +61,30 @@
                                 <td>
                                     {{ $product->price }}
                                 </td>
-{{--                                --}}
-{{--                                <td>--}}
-{{--                                    @foreach($product->categories as $category)--}}
-
-{{--                                        {{ $category }} ,--}}
-{{--                                    @endforeach--}}
-{{--                                </td>--}}
                                 <td>
+                                    <img src="{{asset('/storage/' . $product->image_url ) }}"
+                                         onerror="this.src='{{asset('images/default.jpg')}}'" />
+
+                                <td>
+                                    @forelse($product->categories as $category)
+
+                                        {{ $category->name }} ,
+
+
+                                    @empty
+
+                                        No categories attached
+
+                                    @endforelse
+                                </td>
+                                <td>
+                                    <a href="{{route('products.edit', $product->id)}}" class="btn btn-warning">
+                                        Edit
+                                    </a>
                                     <a href="{{route('products.delete', $product->id)}}" style="background-color: red;color: white;padding: 2px">
                                         Delete
                                     </a>
+
                                 </td>
                             </tr>
 
